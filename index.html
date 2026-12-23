@@ -13,6 +13,7 @@
       --gold: #d4a65a;
       --red: #b93232;
       --red-hover: #cf3d3d;
+      --green: #3c8f5e;
       --muted: #b39f88;
       --slot-aspect: 4 / 3;
     }
@@ -26,7 +27,7 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 16px 12px 40px;
+      padding: 16px 12px 44px;
     }
 
     .app {
@@ -39,7 +40,7 @@
 
     header {
       text-align: center;
-      padding: 8px 4px 2px;
+      padding: 6px 4px 2px;
     }
 
     header .meta {
@@ -91,6 +92,108 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
 
+    /* ---------- Room (2-Device Mode) ---------- */
+    .room-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .room-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .room-pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #2b2017;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .room-pill.waiting {
+      border-color: rgba(212, 166, 90, 0.55);
+      color: var(--gold);
+    }
+
+    .room-pill.connected {
+      background: rgba(60, 143, 94, 0.22);
+      border-color: rgba(60, 143, 94, 0.7);
+      color: #8ce0ae;
+    }
+
+    .room-setup-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .room-input {
+      flex: 1;
+      min-width: 0;
+      background: #120c09;
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: ui-monospace, 'Courier New', monospace;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .room-input::placeholder { letter-spacing: 0; color: #7e6d5b; font-family: system-ui, sans-serif; font-size: 13px; }
+
+    .room-status-line {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+    .room-active { display: none; }
+    .room-active.show { display: block; }
+    .room-setup.hide { display: none; }
+
+    .room-code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #120c09;
+      border: 1px dashed rgba(212, 166, 90, 0.55);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .room-code-box strong {
+      font-family: ui-monospace, 'Courier New', monospace;
+      font-size: 20px;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .room-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    /* ---------- Camera ---------- */
     .camera-box {
       position: relative;
       width: 100%;
@@ -101,17 +204,55 @@
       border: 1px solid #2e2219;
     }
 
-    #video {
+    .camera-box video {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       transition: filter 0.15s ease;
+      background: #0a0705;
     }
 
-    #video.mirror {
+    .camera-box video.mirror {
       transform: scaleX(-1);
     }
+
+    .camera-box video.hidden {
+      display: none !important;
+    }
+
+    .camera-box video.pip {
+      inset: auto 10px 10px auto;
+      width: 28%;
+      max-height: 36%;
+      height: auto;
+      aspect-ratio: var(--slot-aspect);
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72);
+      z-index: 4;
+      cursor: pointer;
+    }
+
+    .remote-wait {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px;
+      text-align: center;
+      background: rgba(13, 9, 7, 0.92);
+      color: var(--gold);
+      font-size: 14px;
+      z-index: 3;
+    }
+
+    .remote-wait.show { display: flex; }
 
     .camera-placeholder {
       position: absolute;
@@ -143,8 +284,8 @@
       font-weight: 800;
       color: #fff;
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
-      background: rgba(0, 0, 0, 0.22);
-      z-index: 5;
+      background: rgba(0, 0, 0, 0.24);
+      z-index: 6;
       pointer-events: none;
     }
 
@@ -154,14 +295,14 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(18, 13, 10, 0.78);
-      border: 1px solid rgba(212, 166, 90, 0.5);
+      background: rgba(18, 13, 10, 0.82);
+      border: 1px solid rgba(212, 166, 90, 0.6);
       color: var(--gold);
       font-family: ui-monospace, 'Courier New', monospace;
       font-size: 12px;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 99px;
-      z-index: 4;
+      z-index: 5;
       display: none;
     }
 
@@ -189,6 +330,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
 
     .filters {
@@ -236,6 +378,20 @@
     .btn-primary:hover:not(:disabled) { background: var(--red-hover); }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
+    .btn-gold {
+      background: var(--gold);
+      color: #18100a;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+
     .btn-secondary {
       background: #291e16;
       color: var(--cream);
@@ -249,6 +405,7 @@
       justify-content: center;
       gap: 6px;
       text-decoration: none;
+      white-space: nowrap;
     }
 
     .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -259,6 +416,14 @@
       gap: 8px;
       margin-top: 8px;
     }
+
+    .cancel-session-btn {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .cancel-session-btn.show { display: inline-flex; }
 
     .retake-banner {
       display: none;
@@ -291,8 +456,15 @@
       gap: 8px;
     }
 
+    .thumb-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
     .thumb {
       position: relative;
+      width: 100%;
       aspect-ratio: var(--slot-aspect);
       background: #100b08;
       border: 1px solid var(--border);
@@ -319,7 +491,7 @@
       position: absolute;
       top: 4px;
       left: 4px;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.7);
       color: var(--gold);
       font-size: 10px;
       padding: 1px 5px;
@@ -329,6 +501,29 @@
 
     .thumb.retaking {
       border: 2px solid var(--gold);
+    }
+
+    .owner-tag {
+      width: 100%;
+      font-size: 11px;
+      padding: 4px 2px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #241912;
+      color: var(--cream);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .owner-tag.partner {
+      background: rgba(185, 50, 50, 0.25);
+      border-color: rgba(207, 61, 61, 0.6);
+      color: #f6b9b9;
+    }
+
+    .owner-tag:disabled {
+      cursor: default;
+      opacity: 0.9;
     }
 
     .result-section {
@@ -402,11 +597,62 @@
       <input type="file" id="frameFileInput" accept="image/png,image/jpeg,image/webp" />
     </div>
 
+    <!-- โหมดถ่ายสลับ 2 เครื่อง -->
+    <section class="card" id="roomCard">
+      <div class="room-header">
+        <span class="room-title">โหมดถ่ายสลับกับแฟน (2 เครื่อง)</span>
+        <span class="room-pill" id="roomPill">โหมดเครื่องเดียว</span>
+      </div>
+
+      <div class="room-setup" id="roomSetup">
+        <button type="button" class="btn-gold" style="width:100%" id="createRoomBtn">สร้างห้อง 2 เครื่อง</button>
+        <div class="room-setup-row">
+          <input type="text" id="roomCodeInput" class="room-input" maxlength="8" inputmode="numeric" placeholder="ใส่รหัสห้อง 5 หลัก" />
+          <button type="button" class="btn-secondary" id="joinRoomBtn">เข้าห้อง</button>
+        </div>
+        <div class="room-status-line" id="roomSetupHint">หรือกดถ่ายคนเดียวด้านล่างได้เลยโดยไม่ต้องสร้างห้องครับ</div>
+      </div>
+
+      <div class="room-active" id="roomActive">
+        <div class="room-code-box">
+          <div>
+            <div style="font-size:11px;color:var(--muted)">รหัสห้อง</div>
+            <strong id="activeRoomCode">-----</strong>
+          </div>
+          <button type="button" class="btn-secondary" id="copyInviteBtn">คัดลอกลิงก์เชิญ</button>
+        </div>
+
+        <div class="room-status-line" id="roomStatusLine">กำลังเชื่อมต่อ...</div>
+
+        <div id="ownerPresetWrap">
+          <div class="label-row" style="margin:10px 0 4px">
+            <span>ลำดับสลับกล้อง</span>
+            <span id="orderHint">แตะป้ายใต้ช่องเพื่อสลับได้</span>
+          </div>
+          <div class="preset-row" id="orderPresets">
+            <button type="button" class="chip active" data-preset="altA">สลับ A-B</button>
+            <button type="button" class="chip" data-preset="altB">สลับ B-A</button>
+            <button type="button" class="chip" data-preset="half">A-A / B-B</button>
+          </div>
+        </div>
+
+        <div class="room-btn-row">
+          <button type="button" class="btn-secondary" id="swapViewBtn">สลับดูกล้อง</button>
+          <button type="button" class="btn-secondary" id="leaveRoomBtn">ออกจากห้อง</button>
+        </div>
+      </div>
+    </section>
+
     <section class="card">
       <div class="camera-box">
-        <video id="video" autoplay playsinline muted class="mirror"></video>
+        <video id="localVideo" autoplay playsinline muted class="mirror"></video>
+        <video id="remoteVideo" autoplay playsinline muted class="hidden"></video>
         <div class="shot-badge" id="shotBadge">01 / 04</div>
         <div class="countdown" id="countdown">3</div>
+        <div class="remote-wait" id="remoteWaitNotice">
+          <div id="remoteWaitText">กำลังสลับไปที่กล้องอีกเครื่อง...</div>
+          <div style="font-size:12px;color:var(--muted)">(ถ้าระบบภาพสดยังไม่ขึ้น รูปจะส่งมาหลังถ่ายเสร็จอัตโนมัติ)</div>
+        </div>
         <div class="camera-placeholder" id="cameraPlaceholder">
           <p id="camMessage">กดปุ่มด้านล่างเพื่อเปิดกล้องหน้า<br />ถ่ายครบ 4 ช็อตแล้วรวมลงกรอบอัตโนมัติ</p>
           <button type="button" class="btn-primary" style="max-width:200px;margin-top:0" id="startCamBtn">เปิดกล้อง</button>
@@ -430,6 +676,7 @@
       </div>
 
       <button type="button" class="btn-primary" id="captureBtn" disabled>เริ่มถ่าย 4 ช็อต</button>
+      <button type="button" class="btn-secondary cancel-session-btn" id="cancelSessionBtn">ยกเลิกการถ่ายรอบนี้</button>
 
       <div class="sub-controls">
         <button type="button" class="btn-secondary" id="mirrorBtn">สลับด้าน</button>
@@ -456,20 +703,21 @@
         <a class="btn-primary" style="margin-top:0;font-size:14px;padding:12px" id="downloadBtn" download="christmas-photobooth.png">บันทึกรูป (PNG)</a>
         <button type="button" class="btn-secondary" id="resetAllBtn">ถ่ายใหม่ทั้งหมด</button>
       </div>
-      <p class="tip">บน iPhone สามารถ<strong>กดค้างที่รูปด้านบน</strong> แล้วเลือก “บันทึกรูปภาพ” เพื่อเก็บลงอัลบั้มได้โดยตรงครับ</p>
+      <p class="tip">บน iPhone/iPad สามารถ<strong>กดค้างที่รูปด้านบน</strong> แล้วเลือก “บันทึกรูปภาพ” เพื่อเก็บลงอัลบั้มได้โดยตรงครับ</p>
     </section>
 
     <footer>
-      แนะนำให้เปิดผ่าน Safari หรือ Chrome เพื่อใช้งานกล้อง<br />
-      รูปถ่ายทั้งหมดประมวลผลภายในเครื่องของคุณ ไม่ถูกอัปโหลดไปที่ใด
+      แนะนำให้เปิดผ่าน Safari หรือ Chrome เพื่อใช้งานกล้องและการเชื่อมต่อ 2 เครื่อง<br />
+      รูปถ่ายทั้งหมดส่งตรงระหว่างสองเครื่อง ไม่ถูกเก็บไว้บนเซิร์ฟเวอร์
     </footer>
   </main>
 
+  <script src="https://unpkg.com/peerjs@1/dist/peerjs.min.js"></script>
   <script>
     const OUT_W = 600;
     const OUT_H = 1800;
+    const PEER_PREFIX = 'myxmasbooth-';
 
-    // พิกัดสำรอง กรณีหาไฟล์ frame.png / frame.jpg ไม่เจอ
     const FALLBACK_SLOTS = [
       { x: 70, y: 112, w: 460, h: 348 },
       { x: 70, y: 504, w: 460, h: 348 },
@@ -484,28 +732,56 @@
       warm: 'sepia(0.16) saturate(1.24) contrast(1.05) brightness(1.04)'
     };
 
+    const OWNER_PRESETS = {
+      altA: ['host', 'guest', 'host', 'guest'],
+      altB: ['guest', 'host', 'guest', 'host'],
+      half: ['host', 'host', 'guest', 'guest']
+    };
+
     const state = {
       stream: null,
+      remoteStream: null,
       facingMode: 'user',
       mirror: true,
       filter: 'none',
       busy: false,
+      sessionAbort: false,
       retakeIndex: null,
       photos: [null, null, null, null],
       frameImg: null,
       frameIsTransparent: false,
       slots: FALLBACK_SLOTS.map(s => ({ ...s })),
-      audioCtx: null
+      audioCtx: null,
+      // 2-device room state
+      peer: null,
+      conn: null,
+      activeCall: null,
+      roomRole: null, // null | 'host' | 'guest'
+      roomCode: '',
+      partnerConnected: false,
+      partnerCamReady: false,
+      owners: ['host', 'guest', 'host', 'guest'],
+      orderPreset: 'altA',
+      mainView: 'local', // 'local' | 'remote'
+      currentTurnOwner: null, // null | 'host' | 'guest'
+      waitingGuestIdx: null,
+      guestWaitResolve: null
     };
 
+    const incomingPhotos = {};
+
     const $ = id => document.getElementById(id);
-    const video = $('video');
+    const localVideo = $('localVideo');
+    const remoteVideo = $('remoteVideo');
     const countdownEl = $('countdown');
     const shotBadge = $('shotBadge');
     const flashEl = $('flash');
     const captureBtn = $('captureBtn');
+    const cancelSessionBtn = $('cancelSessionBtn');
     const startCamBtn = $('startCamBtn');
     const cameraPlaceholder = $('cameraPlaceholder');
+    const remoteWaitNotice = $('remoteWaitNotice');
+    const remoteWaitText = $('remoteWaitText');
     const camMessage = $('camMessage');
     const frameStatusText = $('frameStatusText');
     const retakeBanner = $('retakeBanner');
@@ -515,6 +791,15 @@
     const resultImg = $('resultImg');
     const downloadBtn = $('downloadBtn');
     const mirrorStateLabel = $('mirrorStateLabel');
+    const roomPill = $('roomPill');
+    const roomSetup = $('roomSetup');
+    const roomActive = $('roomActive');
+    const roomCodeInput = $('roomCodeInput');
+    const roomSetupHint = $('roomSetupHint');
+    const activeRoomCode = $('activeRoomCode');
+    const roomStatusLine = $('roomStatusLine');
+    const ownerPresetWrap = $('ownerPresetWrap');
+    const orderHint = $('orderHint');
 
     const supportsNativeCtxFilter = (() => {
       try {
@@ -532,7 +817,7 @@
       }
     })();
 
-    // ---------- เสียงบี๊บ / ชัตเตอร์ (Web Audio API) ----------
+    // ---------- เสียงบี๊บ / ชัตเตอร์ ----------
     function ensureAudio() {
       try {
         if (!state.audioCtx) {
@@ -545,7 +830,7 @@
       } catch {}
     }
 
-    function playBeep(freq = 880, dur = 0.08) {
+    function playBeep(freq = 880, dur = 0.08, vol = 0.08) {
       try {
         if (!state.audioCtx) return;
         const ctx = state.audioCtx;
@@ -553,7 +838,7 @@
         const gain = ctx.createGain();
         osc.type = 'sine';
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
         osc.connect(gain).connect(ctx.destination);
         osc.start();
@@ -574,7 +859,7 @@
         const noise = ctx.createBufferSource();
         noise.buffer = buffer;
         const gain = ctx.createGain();
-        gain.gain.value = 0.2;
+        gain.value = 0.2;
         noise.connect(gain).connect(ctx.destination);
         noise.start();
       } catch {}
@@ -587,7 +872,16 @@
       });
     }
 
-    // ---------- โหลดและตรวจจับตำแหน่งช่องในกรอบรูปอัตโนมัติ ----------
+    function sleep(ms) {
+      return new Promise(r => setTimeout(r, ms));
+    }
+
+    function isMySlot(owner) {
+      if (!state.roomRole) return true;
+      return owner === state.roomRole;
+    }
+
+    // ---------- โหลดและตรวจจับช่องกรอบรูป ----------
     function loadImage(src) {
       return new Promise((resolve, reject) => {
         const img = new Image();
@@ -605,7 +899,6 @@
       ctx.drawImage(img, 0, 0, OUT_W, OUT_H);
       const data = ctx.getImageData(0, 0, OUT_W, OUT_H).data;
 
-      // พิกเซลขอบฟิล์มสีเข้ม (แยกออกจากช่องโปร่งใส / สีขาว / สีเขียวนีออน)
       const isDarkBorder = (idx) => {
         const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
         if (a < 180) return false;
@@ -621,7 +914,7 @@
       const runs = [];
       let inRun = false;
       let startY = 0;
-      const minH = OUT_H * 0.11; // >= 198 px (กันตัวหนังสือเล็กๆ ด้านล่าง)
+      const minH = OUT_H * 0.11;
 
       for (let y = 0; y < OUT_H; y++) {
         let insideCount = 0;
@@ -642,7 +935,7 @@
       let detectedSlots = null;
       if (runs.length === 4) {
         const cx = Math.floor(OUT_W * 0.5);
-        const pad = 2; // เผื่อขอบทับเส้นสีเขียวจางๆ ให้เนียนสนิท
+        const pad = 2;
         detectedSlots = runs.map(([y0, y1]) => {
           const ys = [
             Math.floor(y0 + (y1 - y0) * 0.25),
@@ -668,8 +961,6 @@
       }
 
       const slots = detectedSlots || FALLBACK_SLOTS.map(s => ({ ...s }));
-
-      // ตรวจว่าช่องรูปเจาะโปร่งใสไว้หรือไม่
       const s0 = slots[0];
       let transparentCount = 0;
       let total = 0;
@@ -700,7 +991,7 @@
         document.documentElement.style.setProperty('--slot-aspect', `${s0.w} / ${s0.h}`);
         frameStatusText.textContent = info.isAutoDetected
           ? `ใช้กรอบ ${label} (${info.isTransparent ? 'โปร่งใส' : 'ทับช่องอัตโนมัติ'}) · ครบ 4 ช่อง`
-          : `ใช้กรอบ ${label} (ใช้พิกัดมาตรฐาน 600×1800)`;
+          : `ใช้กรอบ ${label} (พิกัดมาตรฐาน 600×1800)`;
       } catch {
         state.frameImg = img;
         state.slots = FALLBACK_SLOTS.map(s => ({ ...s }));
@@ -727,15 +1018,11 @@
     function drawFallbackFilmFrame(ctx) {
       ctx.fillStyle = '#140d0a';
       ctx.fillRect(0, 0, OUT_W, OUT_H);
-
-      // รูหนามเตยซ้าย-ขวา
       ctx.fillStyle = '#efe6d6';
       for (let y = 18; y < OUT_H - 18; y += 54) {
         ctx.fillRect(20, y, 22, 26);
         ctx.fillRect(OUT_W - 42, y, 22, 26);
       }
-
-      // ข้อความด้านบน
       ctx.fillStyle = '#d4a65a';
       ctx.font = 'bold 18px ui-monospace, Courier New, monospace';
       ctx.textBaseline = 'top';
@@ -743,36 +1030,75 @@
       ctx.fillText('ROLL No. 07', 70, 34);
       ctx.textAlign = 'right';
       ctx.fillText('ISO 400', OUT_W - 70, 34);
-
-      // เลขช่อง 01-04
       ctx.textAlign = 'left';
       ctx.font = 'bold 16px ui-monospace, Courier New, monospace';
-      state.slots.forEach((s, i) => {
-        ctx.fillText(`0${i + 1}`, s.x, s.y - 26);
-      });
-
-      // ข้อความด้านล่าง
+      state.slots.forEach((s, i) => ctx.fillText(`0${i + 1}`, s.x, s.y - 26));
       ctx.textAlign = 'center';
       ctx.fillStyle = '#f4ebd9';
       ctx.font = 'italic bold 74px Georgia, Times New Roman, serif';
       ctx.fillText('Christmas', OUT_W / 2, 1662);
-
       ctx.fillStyle = '#d4a65a';
       ctx.font = 'bold 15px ui-monospace, Courier New, monospace';
       ctx.fillText('SCENE 01 - TAKE 04 - KEEP READING', OUT_W / 2, 1752);
     }
 
-    // ---------- กล้อง ----------
+    // ---------- กล้องและหน้าต่างสลับจอ (Local / Remote PiP) ----------
+    function updateVideoView() {
+      const hasPartner = Boolean(state.partnerConnected);
+      const hasRemote = Boolean(state.remoteStream);
+      const showRemoteMain = hasPartner && state.mainView === 'remote';
+
+      localVideo.classList.remove('pip', 'hidden');
+      remoteVideo.classList.remove('pip', 'hidden');
+
+      if (!hasPartner) {
+        remoteVideo.classList.add('hidden');
+        remoteWaitNotice.classList.remove('show');
+        cameraPlaceholder.style.display = state.stream ? 'none' : 'flex';
+        return;
+      }
+
+      if (showRemoteMain) {
+        cameraPlaceholder.style.display = 'none';
+        if (hasRemote) {
+          remoteWaitNotice.classList.remove('show');
+        } else {
+          remoteWaitNotice.classList.add('show');
+          remoteWaitText.textContent = state.partnerCamReady
+            ? 'กำลังเชื่อมต่อภาพสดจากกล้องแฟน...'
+            : 'รอแฟนกดปุ่ม “เปิดกล้อง” ที่อีกเครื่องครับ';
+        }
+        if (state.stream) {
+          localVideo.classList.add('pip');
+        } else {
+          localVideo.classList.add('hidden');
+        }
+      } else {
+        remoteWaitNotice.classList.remove('show');
+        cameraPlaceholder.style.display = state.stream ? 'none' : 'flex';
+        if (hasRemote) {
+          remoteVideo.classList.add('pip');
+        } else {
+          remoteVideo.classList.add('hidden');
+        }
+      }
+    }
+
     function stopCamera() {
       if (state.stream) {
         state.stream.getTracks().forEach(t => t.stop());
         state.stream = null;
       }
+      sendMsg({ type: 'cam-state', ready: false });
+      updateVideoView();
     }
 
     async function startCamera() {
       ensureAudio();
-      stopCamera();
+      if (state.stream) {
+        state.stream.getTracks().forEach(t => t.stop());
+        state.stream = null;
+      }
       try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           throw new Error('UNSUPPORTED');
@@ -786,25 +1112,46 @@
           }
         });
         state.stream = stream;
-        video.srcObject = stream;
-        await video.play();
-        cameraPlaceholder.style.display = 'none';
-        captureBtn.disabled = false;
-      } catch (err) {
-        cameraPlaceholder.style.display = 'flex';
-        captureBtn.disabled = true;
+        localVideo.srcObject = stream;
+        await localVideo.play();
+        updateVideoView();
+        updateCaptureUI();
+
+        // แจ้งอีกเครื่องว่ากล้องพร้อมแล้ว + สตรีมภาพสดหากเชื่อมห้องอยู่
+        if (state.conn && state.conn.open) {
+          sendMsg({ type: 'cam-state', ready: true });
+          const track = stream.getVideoTracks()[0];
+          let replaced = false;
+          if (state.activeCall && state.activeCall.peerConnection && track) {
+            const sender = state.activeCall.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
+            if (sender && sender.replaceTrack) {
+              try {
+                await sender.replaceTrack(track);
+                replaced = true;
+              } catch {}
+            }
+          }
+          if (!replaced) {
+            if (state.roomRole === 'host') callGuestWithStream();
+            else sendMsg({ type: 'need-video-call' });
+          }
+        }
+      } catch {
         camMessage.innerHTML = 'เปิดกล้องไม่ได้ครับ<br />ตรวจสอบว่าเปิดผ่าน <b>https://</b> บน Safari หรือ Chrome<br />หรือกด “เลือกรูปเอง” เพื่อใส่รูปจากเครื่องได้เลย';
+        updateVideoView();
+        updateCaptureUI();
       }
     }
 
     function updateMirrorUI() {
-      video.classList.toggle('mirror', state.mirror);
+      localVideo.classList.toggle('mirror', state.mirror);
       mirrorStateLabel.textContent = `กลับด้าน: ${state.mirror ? 'เปิด' : 'ปิด'}`;
     }
 
     function updateFilterUI() {
       const cssFilter = FILTERS[state.filter] || 'none';
-      video.style.filter = cssFilter;
+      localVideo.style.filter = cssFilter;
+      remoteVideo.style.filter = cssFilter;
       document.querySelectorAll('#filterBar .chip').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.filter === state.filter);
       });
@@ -814,20 +1161,511 @@
       if (state.photos.every(Boolean)) renderStrip();
     }
 
-    function updateCaptureUI() {
-      if (state.retakeIndex !== null) {
-        const num = `0${state.retakeIndex + 1}`;
-        retakeBannerText.textContent = `โหมดถ่ายใหม่ช่อง ${num} — กดปุ่มถ่ายเมื่อพร้อม`;
-        retakeBanner.classList.add('show');
-        captureBtn.textContent = `ถ่ายใหม่ช่อง ${num}`;
-      } else {
-        retakeBanner.classList.remove('show');
-        captureBtn.textContent = 'เริ่มถ่าย 4 ช็อต';
+    // ---------- เชื่อมต่อ 2 เครื่อง (PeerJS WebRTC) ----------
+    function sendMsg(obj) {
+      if (state.conn && state.conn.open) {
+        try { state.conn.send(obj); } catch {}
       }
-      renderThumbs();
     }
 
-    // ---------- ถ่ายภาพ + ฟิลเตอร์ ----------
+    function resolveGuestWait(result) {
+      if (state.guestWaitResolve) {
+        const fn = state.guestWaitResolve;
+        state.guestWaitResolve = null;
+        fn(result);
+      }
+    }
+
+    function updateRoomUI() {
+      if (!state.roomRole) {
+        roomPill.textContent = 'โหมดเครื่องเดียว';
+        roomPill.className = 'room-pill';
+        roomSetup.classList.remove('hide');
+        roomActive.classList.remove('show');
+        return;
+      }
+
+      roomSetup.classList.add('hide');
+      roomActive.classList.add('show');
+      activeRoomCode.textContent = state.roomCode;
+
+      if (state.partnerConnected) {
+        roomPill.textContent = 'เชื่อมต่อ 2 เครื่องแล้ว';
+        roomPill.className = 'room-pill connected';
+        const camText = state.partnerCamReady ? 'กล้องแฟนเปิดพร้อมถ่าย' : 'รอแฟนกดเปิดกล้อง';
+        const roleLabel = state.roomRole === 'host' ? 'เครื่องคุณคือ A (เจ้าของห้อง)' : 'เครื่องคุณคือ B (แฟน)';
+        roomStatusLine.textContent = `${roleLabel} · ${camText}`;
+      } else {
+        roomPill.textContent = state.roomRole === 'host' ? 'รอแฟนเข้าห้อง...' : 'กำลังเข้าห้อง...';
+        roomPill.className = 'room-pill waiting';
+        if (state.roomRole === 'host') {
+          roomStatusLine.textContent = 'กด “คัดลอกลิงก์เชิญ” ส่งให้แฟนเปิดใน Safari หรือ Chrome ได้เลย';
+        }
+      }
+
+      ownerPresetWrap.style.display = state.partnerConnected || state.roomRole === 'host' ? 'block' : 'none';
+      document.querySelectorAll('#orderPresets .chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === state.orderPreset);
+        btn.disabled = state.roomRole !== 'host';
+      });
+      orderHint.textContent = state.roomRole === 'host'
+        ? 'แตะป้ายใต้ช่องเพื่อสลับได้'
+        : 'เครื่อง A ตั้งลำดับการสลับ';
+    }
+
+    function attachRemoteCall(call) {
+      if (state.activeCall && state.activeCall !== call) {
+        try { state.activeCall.close(); } catch {}
+      }
+      state.activeCall = call;
+
+      call.on('stream', stream => {
+        if (state.activeCall !== call) return;
+        state.remoteStream = stream;
+        remoteVideo.srcObject = stream;
+        remoteVideo.play().catch(() => {});
+        updateVideoView();
+      });
+
+      call.on('close', () => {
+        if (state.activeCall === call) {
+          state.activeCall = null;
+          state.remoteStream = null;
+          remoteVideo.srcObject = null;
+          updateVideoView();
+        }
+      });
+
+      call.on('error', () => {
+        if (state.activeCall === call) {
+          state.activeCall = null;
+          state.remoteStream = null;
+          updateVideoView();
+        }
+      });
+    }
+
+    function callGuestWithStream() {
+      if (!state.peer || !state.conn || !state.conn.open || !state.stream) return;
+      try {
+        const call = state.peer.call(state.conn.peer, state.stream);
+        if (call) attachRemoteCall(call);
+      } catch {}
+    }
+
+    function canvasToTransferUrl(sourceCanvas) {
+      const maxSide = 960;
+      const scale = Math.min(1, maxSide / Math.max(sourceCanvas.width, sourceCanvas.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(sourceCanvas.width * scale);
+      c.height = Math.round(sourceCanvas.height * scale);
+      c.getContext('2d').drawImage(sourceCanvas, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.80);
+    }
+
+    async function dataUrlToCanvas(dataUrl) {
+      const img = await loadImage(dataUrl);
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      return c;
+    }
+
+    async function sendLargePhoto(idx, sourceCanvas) {
+      if (!state.conn || !state.conn.open) return;
+      const dataUrl = canvasToTransferUrl(sourceCanvas);
+      const chunkSize = 14000;
+      const transferId = `${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`;
+      const total = Math.ceil(dataUrl.length / chunkSize);
+
+      sendMsg({ type: 'photo-start', transferId, idx, total });
+      for (let i = 0; i < total; i++) {
+        sendMsg({
+          type: 'photo-chunk',
+          transferId,
+          i,
+          data: dataUrl.slice(i * chunkSize, (i + 1) * chunkSize)
+        });
+        await sleep(8);
+      }
+      sendMsg({ type: 'photo-end', transferId, idx });
+    }
+
+    async function finalizeIncomingPhoto(transferId) {
+      const entry = incomingPhotos[transferId];
+      if (!entry || !entry.ended || entry.received !== entry.total || entry.done) return;
+      entry.done = true;
+      const idx = entry.idx;
+      const dataUrl = entry.parts.join('');
+      delete incomingPhotos[transferId];
+
+      try {
+        state.photos[idx] = await dataUrlToCanvas(dataUrl);
+        renderThumbs();
+        if (state.roomRole === 'host' && state.waitingGuestIdx === idx) {
+          state.waitingGuestIdx = null;
+          resolveGuestWait('ok');
+        } else if (state.photos.every(Boolean)) {
+          renderStrip();
+        }
+      } catch {
+        if (state.roomRole === 'host' && state.waitingGuestIdx === idx) {
+          state.waitingGuestIdx = null;
+          resolveGuestWait('error');
+        }
+      }
+    }
+
+    function wireConnection(conn) {
+      if (state.conn && state.conn !== conn) {
+        try { state.conn.close(); } catch {}
+      }
+      state.conn = conn;
+
+      conn.on('open', () => {
+        state.partnerConnected = true;
+        updateRoomUI();
+        updateCaptureUI();
+        updateVideoView();
+
+        sendMsg({ type: 'cam-state', ready: Boolean(state.stream) });
+        if (state.roomRole === 'host') {
+          sendMsg({
+            type: 'sync-state',
+            owners: state.owners,
+            orderPreset: state.orderPreset,
+            filter: state.filter
+          });
+          if (state.stream) callGuestWithStream();
+        }
+      });
+
+      conn.on('data', msg => handleIncomingMsg(msg));
+
+      conn.on('close', () => {
+        if (state.conn !== conn) return;
+        state.partnerConnected = false;
+        state.partnerCamReady = false;
+        state.conn = null;
+        if (state.activeCall) {
+          try { state.activeCall.close(); } catch {}
+          state.activeCall = null;
+        }
+        state.remoteStream = null;
+        remoteVideo.srcObject = null;
+        state.mainView = 'local';
+        state.currentTurnOwner = null;
+        resolveGuestWait('disconnect');
+        shotBadge.classList.remove('show');
+        countdownEl.classList.remove('show');
+        if (state.roomRole === 'host') {
+          roomStatusLine.textContent = 'แฟนหลุดการเชื่อมต่อ รอกลับเข้าห้องเดิมได้เลยครับ';
+        } else {
+          roomStatusLine.textContent = 'หลุดการเชื่อมต่อจากเครื่อง A ลองกดเข้าห้องใหม่อีกครั้ง';
+        }
+        updateRoomUI();
+        updateCaptureUI();
+        updateVideoView();
+      });
+
+      conn.on('error', () => {
+        roomStatusLine.textContent = 'การเชื่อมต่อขัดข้องชั่วคราว ลองออกแล้วเข้าห้องใหม่ครับ';
+      });
+    }
+
+    async function handleIncomingMsg(msg) {
+      if (!msg || typeof msg !== 'object') return;
+
+      switch (msg.type) {
+        case 'cam-state':
+          state.partnerCamReady = Boolean(msg.ready);
+          updateRoomUI();
+          updateVideoView();
+          if (state.roomRole === 'host' && msg.ready && state.stream) {
+            callGuestWithStream();
+          }
+          break;
+
+        case 'need-video-call':
+          if (state.roomRole === 'host' && state.stream) {
+            callGuestWithStream();
+          }
+          break;
+
+        case 'sync-state':
+          if (Array.isArray(msg.owners) && msg.owners.length === 4) {
+            state.owners = msg.owners.slice();
+          }
+          if (msg.orderPreset) state.orderPreset = msg.orderPreset;
+          if (msg.filter && FILTERS[msg.filter]) {
+            state.filter = msg.filter;
+            updateFilterUI();
+          }
+          updateRoomUI();
+          renderThumbs();
+          break;
+
+        case 'filter':
+          if (FILTERS[msg.filter]) {
+            state.filter = msg.filter;
+            updateFilterUI();
+          }
+          break;
+
+        case 'owners':
+          if (Array.isArray(msg.owners) && msg.owners.length === 4) {
+            state.owners = msg.owners.slice();
+            if (msg.orderPreset !== undefined) state.orderPreset = msg.orderPreset;
+            updateRoomUI();
+            renderThumbs();
+          }
+          break;
+
+        case 'reset-all':
+          state.photos = [null, null, null, null];
+          state.retakeIndex = null;
+          resultSection.classList.remove('show');
+          updateCaptureUI();
+          break;
+
+        case 'abort-session':
+          state.sessionAbort = true;
+          resolveGuestWait('abort');
+          countdownEl.classList.remove('show');
+          shotBadge.classList.remove('show');
+          cancelSessionBtn.classList.remove('show');
+          state.currentTurnOwner = null;
+          state.mainView = 'local';
+          updateVideoView();
+          break;
+
+        case 'request-start':
+          if (state.roomRole === 'host' && !state.busy) {
+            handleCaptureClick();
+          }
+          break;
+
+        case 'request-retake':
+          if (state.roomRole === 'host' && !state.busy && typeof msg.idx === 'number') {
+            state.retakeIndex = msg.idx;
+            updateCaptureUI();
+            handleCaptureClick();
+          }
+          break;
+
+        case 'turn-start':
+          state.currentTurnOwner = msg.owner;
+          state.mainView = isMySlot(msg.owner) ? 'local' : 'remote';
+          shotBadge.textContent = `0${msg.idx + 1} / 04 · ${isMySlot(msg.owner) ? 'ตาคุณ!' : 'ตาแฟน'}`;
+          shotBadge.classList.add('show');
+          updateVideoView();
+          break;
+
+        case 'tick':
+          countdownEl.textContent = String(msg.sec);
+          countdownEl.classList.add('show');
+          playBeep(msg.sec === 1 ? 980 : 660, 0.06, 0.04);
+          if (msg.sec <= 1) {
+            setTimeout(() => {
+              if (!state.busy) countdownEl.classList.remove('show');
+            }, 980);
+          }
+          break;
+
+        case 'take-turn':
+          if (state.roomRole === 'guest') {
+            runGuestSingleShot(msg.idx);
+          }
+          break;
+
+        case 'guest-turn-failed':
+          if (state.roomRole === 'host') {
+            resolveGuestWait(msg.reason || 'error');
+          }
+          break;
+
+        case 'all-done':
+          countdownEl.classList.remove('show');
+          shotBadge.classList.remove('show');
+          state.currentTurnOwner = null;
+          state.mainView = 'local';
+          updateVideoView();
+          if (state.photos.every(Boolean)) {
+            renderStrip();
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          break;
+
+        case 'photo-start':
+          incomingPhotos[msg.transferId] = {
+            idx: msg.idx,
+            total: msg.total,
+            parts: new Array(msg.total),
+            received: 0,
+            ended: false,
+            done: false
+          };
+          break;
+
+        case 'photo-chunk': {
+          const entry = incomingPhotos[msg.transferId];
+          if (entry && entry.parts[msg.i] === undefined) {
+            entry.parts[msg.i] = msg.data;
+            entry.received++;
+            finalizeIncomingPhoto(msg.transferId);
+          }
+          break;
+        }
+
+        case 'photo-end': {
+          const entry = incomingPhotos[msg.transferId];
+          if (entry) {
+            entry.ended = true;
+            finalizeIncomingPhoto(msg.transferId);
+          }
+          break;
+        }
+      }
+    }
+
+    function destroyPeerOnly() {
+      if (state.activeCall) {
+        try { state.activeCall.close(); } catch {}
+        state.activeCall = null;
+      }
+      if (state.conn) {
+        try { state.conn.close(); } catch {}
+        state.conn = null;
+      }
+      if (state.peer) {
+        try { state.peer.destroy(); } catch {}
+        state.peer = null;
+      }
+    }
+
+    function createRoom(attempt = 0) {
+      ensureAudio();
+      if (typeof Peer === 'undefined') {
+        roomSetupHint.textContent = 'โหลดระบบเชื่อม 2 เครื่องไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองรีเฟรชหน้าครับ';
+        return;
+      }
+
+      destroyPeerOnly();
+      const code = String(Math.floor(10000 + Math.random() * 90000));
+      state.roomRole = 'host';
+      state.roomCode = code;
+      state.partnerConnected = false;
+      state.partnerCamReady = false;
+      roomStatusLine.textContent = 'กำลังสร้างห้อง...';
+      updateRoomUI();
+      updateCaptureUI();
+
+      const peer = new Peer(PEER_PREFIX + code);
+      state.peer = peer;
+
+      peer.on('open', () => {
+        if (state.peer !== peer) return;
+        roomStatusLine.textContent = 'สร้างห้องแล้ว! กด “คัดลอกลิงก์เชิญ” ส่งให้แฟนเปิดใน Safari หรือ Chrome';
+        updateRoomUI();
+      });
+
+      peer.on('connection', conn => {
+        if (state.peer !== peer) return;
+        wireConnection(conn);
+      });
+
+      peer.on('call', call => {
+        if (state.peer !== peer) return;
+        try {
+          if (state.stream) call.answer(state.stream);
+          else call.answer();
+          attachRemoteCall(call);
+        } catch {}
+      });
+
+      peer.on('error', err => {
+        if (state.peer !== peer) return;
+        if (err && err.type === 'unavailable-id' && attempt < 3) {
+          createRoom(attempt + 1);
+          return;
+        }
+        roomStatusLine.textContent = `สร้างห้องไม่สำเร็จ (${err?.type || 'error'}) ลองกดออกจากห้องแล้วสร้างใหม่ครับ`;
+      });
+    }
+
+    function joinRoom(rawCode) {
+      ensureAudio();
+      if (typeof Peer === 'undefined') {
+        roomSetupHint.textContent = 'โหลดระบบเชื่อม 2 เครื่องไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองรีเฟรชหน้าครับ';
+        return;
+      }
+
+      const code = String(rawCode || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+      if (!code) {
+        roomSetupHint.textContent = 'กรุณาใส่รหัสห้อง 5 หลักก่อนกดเข้าห้องครับ';
+        return;
+      }
+
+      destroyPeerOnly();
+      state.roomRole = 'guest';
+      state.roomCode = code;
+      state.partnerConnected = false;
+      state.partnerCamReady = false;
+      roomStatusLine.textContent = `กำลังเข้าห้อง ${code}...`;
+      updateRoomUI();
+      updateCaptureUI();
+
+      const peer = new Peer();
+      state.peer = peer;
+
+      peer.on('open', () => {
+        if (state.peer !== peer) return;
+        const conn = peer.connect(PEER_PREFIX + code, { reliable: true });
+        wireConnection(conn);
+      });
+
+      peer.on('call', call => {
+        if (state.peer !== peer) return;
+        try {
+          if (state.stream) call.answer(state.stream);
+          else call.answer();
+          attachRemoteCall(call);
+        } catch {}
+      });
+
+      peer.on('error', err => {
+        if (state.peer !== peer) return;
+        if (err && err.type === 'peer-unavailable') {
+          roomStatusLine.textContent = `ไม่พบห้อง ${code} เช็กรหัสอีกครั้ง หรือให้เจ้าของห้องเปิดหน้าเว็บค้างไว้ครับ`;
+        } else {
+          roomStatusLine.textContent = `เข้าห้องไม่สำเร็จ (${err?.type || 'error'}) ลองออกแล้วเข้าใหม่ครับ`;
+        }
+      });
+    }
+
+    function leaveRoom() {
+      state.sessionAbort = true;
+      resolveGuestWait('leave');
+      destroyPeerOnly();
+      state.roomRole = null;
+      state.roomCode = '';
+      state.partnerConnected = false;
+      state.partnerCamReady = false;
+      state.remoteStream = null;
+      remoteVideo.srcObject = null;
+      state.mainView = 'local';
+      state.currentTurnOwner = null;
+      state.retakeIndex = null;
+      shotBadge.classList.remove('show');
+      countdownEl.classList.remove('show');
+      cancelSessionBtn.classList.remove('show');
+      updateRoomUI();
+      updateCaptureUI();
+      updateVideoView();
+    }
+
+    // ---------- ถ่ายภาพ + ฟิลเตอร์ + รวมรูป ----------
     function applyPixelFilterFallback(ctx, w, h, filterId) {
       if (filterId === 'none') return;
       const imgData = ctx.getImageData(0, 0, w, h);
@@ -888,9 +1726,9 @@
       }
     }
 
-    function snapshotFromVideo() {
-      const vw = video.videoWidth || 1280;
-      const vh = video.videoHeight || 960;
+    function snapshotFromLocalVideo() {
+      const vw = localVideo.videoWidth || 1280;
+      const vh = localVideo.videoHeight || 960;
       const c = document.createElement('canvas');
       c.width = vw;
       c.height = vh;
@@ -899,65 +1737,226 @@
         ctx.translate(vw, 0);
         ctx.scale(-1, 1);
       }
-      ctx.drawImage(video, 0, 0, vw, vh);
+      ctx.drawImage(localVideo, 0, 0, vw, vh);
       return c;
     }
 
-    function sleep(ms) {
-      return new Promise(r => setTimeout(r, ms));
-    }
-
-    async function runCountdown(sec = 3) {
+    async function runCountdown(sec = 3, onTick) {
       countdownEl.classList.add('show');
       for (let i = sec; i >= 1; i--) {
+        if (state.sessionAbort) break;
         countdownEl.textContent = String(i);
         playBeep(i === 1 ? 1040 : 720, 0.08);
+        if (onTick) onTick(i);
         await sleep(950);
       }
       countdownEl.classList.remove('show');
     }
 
-    async function handleCaptureClick() {
-      if (state.busy || !state.stream) return;
+    function waitForGuestShot(idx) {
+      return new Promise(resolve => {
+        state.waitingGuestIdx = idx;
+        const timer = setTimeout(() => {
+          if (state.guestWaitResolve) {
+            state.guestWaitResolve = null;
+            state.waitingGuestIdx = null;
+            resolve('timeout');
+          }
+        }, 35000);
+        state.guestWaitResolve = res => {
+          clearTimeout(timer);
+          resolve(res);
+        };
+        sendMsg({ type: 'take-turn', idx });
+      });
+    }
+
+    async function runGuestSingleShot(idx) {
+      if (state.busy) {
+        sendMsg({ type: 'guest-turn-failed', idx, reason: 'busy' });
+        return;
+      }
+      if (!state.stream) {
+        sendMsg({ type: 'guest-turn-failed', idx, reason: 'no-cam' });
+        alert('กรุณากดปุ่ม “เปิดกล้อง” ก่อนถ่ายนะครับ');
+        return;
+      }
+
       ensureAudio();
       state.busy = true;
+      state.sessionAbort = false;
+      state.currentTurnOwner = 'guest';
+      state.mainView = 'local';
       captureBtn.disabled = true;
+      cancelSessionBtn.classList.add('show');
+      shotBadge.textContent = `0${idx + 1} / 04 · ตาคุณ!`;
+      shotBadge.classList.add('show');
+      updateVideoView();
 
       try {
-        const targets = state.retakeIndex !== null ? [state.retakeIndex] : [0, 1, 2, 3];
-        shotBadge.classList.add('show');
-
-        for (let k = 0; k < targets.length; k++) {
-          const idx = targets[k];
-          shotBadge.textContent = `0${idx + 1} / 04`;
-          await runCountdown(3);
+        await runCountdown(3, sec => sendMsg({ type: 'tick', idx, sec }));
+        if (!state.sessionAbort) {
           playShutter();
           triggerFlash();
-          state.photos[idx] = snapshotFromVideo();
+          const snap = snapshotFromLocalVideo();
+          state.photos[idx] = snap;
           renderThumbs();
-          if (k < targets.length - 1) await sleep(650);
+          await sendLargePhoto(idx, snap);
+          if (state.photos.every(Boolean)) renderStrip();
+        }
+      } finally {
+        state.busy = false;
+        state.sessionAbort = false;
+        state.currentTurnOwner = null;
+        shotBadge.classList.remove('show');
+        cancelSessionBtn.classList.remove('show');
+        updateCaptureUI();
+        updateVideoView();
+      }
+    }
+
+    function updateCaptureUI() {
+      const inPairedRoom = Boolean(state.roomRole && state.partnerConnected);
+
+      if (state.retakeIndex !== null) {
+        const num = `0${state.retakeIndex + 1}`;
+        retakeBannerText.textContent = `โหมดถ่ายใหม่ช่อง ${num} — กดปุ่มถ่ายเมื่อพร้อม`;
+        retakeBanner.classList.add('show');
+        captureBtn.textContent = `ถ่ายใหม่ช่อง ${num}`;
+      } else {
+        retakeBanner.classList.remove('show');
+        captureBtn.textContent = inPairedRoom ? 'เริ่มถ่าย 4 ช็อต (สลับ 2 เครื่อง)' : 'เริ่มถ่าย 4 ช็อต';
+      }
+
+      if (state.busy) {
+        captureBtn.disabled = true;
+      } else if (inPairedRoom) {
+        captureBtn.disabled = false;
+      } else {
+        captureBtn.disabled = !state.stream;
+      }
+
+      renderThumbs();
+    }
+
+    async function handleCaptureClick() {
+      if (state.busy) return;
+      ensureAudio();
+
+      // หากเป็น Guest ในห้อง ให้ส่งคำสั่งให้ Host เป็นตัวคุมคิวการถ่าย
+      if (state.roomRole === 'guest' && state.partnerConnected) {
+        if (state.retakeIndex !== null) {
+          sendMsg({ type: 'request-retake', idx: state.retakeIndex });
+          state.retakeIndex = null;
+          updateCaptureUI();
+        } else {
+          sendMsg({ type: 'request-start' });
+        }
+        return;
+      }
+
+      const targets = state.retakeIndex !== null ? [state.retakeIndex] : [0, 1, 2, 3];
+      const inPairedRoom = state.roomRole === 'host' && state.partnerConnected;
+
+      if (!inPairedRoom && !state.stream) {
+        alert('กรุณากดปุ่ม “เปิดกล้อง” ก่อนครับ');
+        return;
+      }
+
+      if (inPairedRoom) {
+        const needHost = targets.some(i => state.owners[i] === 'host');
+        const needGuest = targets.some(i => state.owners[i] === 'guest');
+        if (needHost && !state.stream) {
+          alert('กรุณากดปุ่ม “เปิดกล้อง” ที่เครื่องคุณก่อนครับ');
+          return;
+        }
+        if (needGuest && !state.partnerCamReady) {
+          alert('รอแฟนกดปุ่ม “เปิดกล้อง” ที่อีกเครื่องก่อนครับ');
+          return;
+        }
+      }
+
+      state.busy = true;
+      state.sessionAbort = false;
+      captureBtn.disabled = true;
+      cancelSessionBtn.classList.add('show');
+      shotBadge.classList.add('show');
+
+      try {
+        for (let k = 0; k < targets.length; k++) {
+          if (state.sessionAbort) break;
+          const idx = targets[k];
+          const owner = inPairedRoom ? state.owners[idx] : 'host';
+
+          if (owner === 'host') {
+            state.currentTurnOwner = 'host';
+            state.mainView = 'local';
+            updateVideoView();
+            shotBadge.textContent = inPairedRoom ? `0${idx + 1} / 04 · ตาคุณ!` : `0${idx + 1} / 04`;
+            if (inPairedRoom) sendMsg({ type: 'turn-start', idx, owner: 'host' });
+
+            await runCountdown(3, sec => {
+              if (inPairedRoom) sendMsg({ type: 'tick', idx, sec });
+            });
+            if (state.sessionAbort) break;
+
+            playShutter();
+            triggerFlash();
+            const snap = snapshotFromLocalVideo();
+            state.photos[idx] = snap;
+            renderThumbs();
+            if (inPairedRoom) await sendLargePhoto(idx, snap);
+          } else {
+            state.currentTurnOwner = 'guest';
+            state.mainView = 'remote';
+            updateVideoView();
+            shotBadge.textContent = `0${idx + 1} / 04 · ตาแฟน`;
+            sendMsg({ type: 'turn-start', idx, owner: 'guest' });
+
+            const res = await waitForGuestShot(idx);
+            if (res !== 'ok') {
+              if (res === 'timeout') alert('หมดเวลารอภาพจากเครื่องแฟน ลองกดถ่ายใหม่ดูครับ');
+              else if (res === 'no-cam') alert('เครื่องแฟนยังไม่ได้เปิดกล้องครับ');
+              else if (res === 'disconnect') alert('เครื่องแฟนหลุดการเชื่อมต่อระหว่างถ่าย');
+              break;
+            }
+          }
+
+          if (k < targets.length - 1 && !state.sessionAbort) {
+            await sleep(750);
+          }
         }
 
         state.retakeIndex = null;
+        state.currentTurnOwner = null;
+        state.mainView = 'local';
         shotBadge.classList.remove('show');
-        updateCaptureUI();
+        countdownEl.classList.remove('show');
+        updateVideoView();
 
-        if (state.photos.every(Boolean)) {
+        if (!state.sessionAbort && state.photos.every(Boolean)) {
           renderStrip();
-          resultSection.classList.add('show');
+          if (inPairedRoom) sendMsg({ type: 'all-done' });
           resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       } finally {
         state.busy = false;
-        captureBtn.disabled = !state.stream;
+        state.sessionAbort = false;
+        state.waitingGuestIdx = null;
+        cancelSessionBtn.classList.remove('show');
+        updateCaptureUI();
       }
     }
 
-    // ---------- แสดงช่องพรีวิว & รวมภาพลงกรอบ ----------
     function renderThumbs() {
       thumbsEl.innerHTML = '';
       const cssFilter = FILTERS[state.filter] || 'none';
+      const showOwners = Boolean(state.roomRole);
+
       state.photos.forEach((photo, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'thumb-wrap';
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'thumb' + (state.retakeIndex === idx ? ' retaking' : '');
@@ -981,7 +1980,28 @@
           updateCaptureUI();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-        thumbsEl.appendChild(btn);
+        wrap.appendChild(btn);
+
+        if (showOwners) {
+          const owner = state.owners[idx];
+          const isMine = isMySlot(owner);
+          const tag = document.createElement('button');
+          tag.type = 'button';
+          tag.className = 'owner-tag' + (isMine ? '' : ' partner');
+          tag.textContent = isMine ? 'เครื่องคุณ' : 'เครื่องแฟน';
+          tag.disabled = state.roomRole !== 'host' || state.busy;
+          tag.addEventListener('click', () => {
+            if (state.roomRole !== 'host' || state.busy) return;
+            state.owners[idx] = state.owners[idx] === 'host' ? 'guest' : 'host';
+            state.orderPreset = '';
+            sendMsg({ type: 'owners', owners: state.owners, orderPreset: '' });
+            updateRoomUI();
+            renderThumbs();
+          });
+          wrap.appendChild(tag);
+        }
+
+        thumbsEl.appendChild(wrap);
       });
     }
 
@@ -994,23 +2014,15 @@
 
       if (state.frameImg) {
         if (state.frameIsTransparent) {
-          // กรอบ PNG เจาะรูโปร่งใส: วาดรูปก่อน แล้วทับกรอบด้านบน
-          state.slots.forEach((slot, i) => {
-            drawCoverToSlot(ctx, state.photos[i], slot, state.filter);
-          });
+          state.slots.forEach((slot, i) => drawCoverToSlot(ctx, state.photos[i], slot, state.filter));
           ctx.drawImage(state.frameImg, 0, 0, OUT_W, OUT_H);
         } else {
-          // กรอบ JPG/ช่องสีทึบ: วาดกรอบก่อน แล้ววาดรูปทับช่อง
           ctx.drawImage(state.frameImg, 0, 0, OUT_W, OUT_H);
-          state.slots.forEach((slot, i) => {
-            drawCoverToSlot(ctx, state.photos[i], slot, state.filter);
-          });
+          state.slots.forEach((slot, i) => drawCoverToSlot(ctx, state.photos[i], slot, state.filter));
         }
       } else {
         drawFallbackFilmFrame(ctx);
-        state.slots.forEach((slot, i) => {
-          drawCoverToSlot(ctx, state.photos[i], slot, state.filter);
-        });
+        state.slots.forEach((slot, i) => drawCoverToSlot(ctx, state.photos[i], slot, state.filter));
       }
 
       const dataUrl = canvas.toDataURL('image/png');
@@ -1020,8 +2032,68 @@
     }
 
     // ---------- Event Listeners ----------
+    $('createRoomBtn').addEventListener('click', () => createRoom(0));
+    $('joinRoomBtn').addEventListener('click', () => joinRoom(roomCodeInput.value));
+    $('leaveRoomBtn').addEventListener('click', leaveRoom);
+
+    $('copyInviteBtn').addEventListener('click', async () => {
+      const url = `${location.origin}${location.pathname}?room=${encodeURIComponent(state.roomCode)}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        $('copyInviteBtn').textContent = 'คัดลอกแล้ว!';
+        setTimeout(() => ($('copyInviteBtn').textContent = 'คัดลอกลิงก์เชิญ'), 1800);
+      } catch {
+        prompt('คัดลอกลิงก์นี้ส่งให้แฟนเปิดใน Safari / Chrome:', url);
+      }
+    });
+
+    $('swapViewBtn').addEventListener('click', () => {
+      if (!state.partnerConnected) return;
+      state.mainView = state.mainView === 'local' ? 'remote' : 'local';
+      updateVideoView();
+    });
+
+    localVideo.addEventListener('click', () => {
+      if (localVideo.classList.contains('pip')) {
+        state.mainView = 'local';
+        updateVideoView();
+      }
+    });
+
+    remoteVideo.addEventListener('click', () => {
+      if (remoteVideo.classList.contains('pip')) {
+        state.mainView = 'remote';
+        updateVideoView();
+      }
+    });
+
+    $('orderPresets').addEventListener('click', e => {
+      if (state.roomRole !== 'host' || state.busy) return;
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      const preset = btn.dataset.preset;
+      if (!OWNER_PRESETS[preset]) return;
+      state.orderPreset = preset;
+      state.owners = OWNER_PRESETS[preset].slice();
+      sendMsg({ type: 'owners', owners: state.owners, orderPreset: preset });
+      updateRoomUI();
+      renderThumbs();
+    });
+
     startCamBtn.addEventListener('click', startCamera);
     captureBtn.addEventListener('click', handleCaptureClick);
+
+    cancelSessionBtn.addEventListener('click', () => {
+      state.sessionAbort = true;
+      resolveGuestWait('abort');
+      sendMsg({ type: 'abort-session' });
+      countdownEl.classList.remove('show');
+      shotBadge.classList.remove('show');
+      cancelSessionBtn.classList.remove('show');
+      state.currentTurnOwner = null;
+      state.mainView = 'local';
+      updateVideoView();
+    });
 
     $('mirrorBtn').addEventListener('click', () => {
       state.mirror = !state.mirror;
@@ -1040,11 +2112,12 @@
       updateCaptureUI();
     });
 
-    $('filterBar').addEventListener('click', (e) => {
+    $('filterBar').addEventListener('click', e => {
       const btn = e.target.closest('.chip');
       if (!btn) return;
       state.filter = btn.dataset.filter;
       updateFilterUI();
+      sendMsg({ type: 'filter', filter: state.filter });
     });
 
     $('resetAllBtn').addEventListener('click', () => {
@@ -1053,12 +2126,12 @@
       state.retakeIndex = null;
       resultSection.classList.remove('show');
       updateCaptureUI();
+      sendMsg({ type: 'reset-all' });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // อัปโหลดไฟล์กรอบเอง
     $('pickFrameBtn').addEventListener('click', () => $('frameFileInput').click());
-    $('frameFileInput').addEventListener('change', (e) => {
+    $('frameFileInput').addEventListener('change', e => {
       const file = e.target.files[0];
       if (!file) return;
       const url = URL.createObjectURL(file);
@@ -1070,9 +2143,8 @@
       });
     });
 
-    // เลือกรูปจากอัลบั้มแทนกล้อง (เผื่อทดสอบหรือเอารูปคู่มาใส่)
     $('uploadPhotoBtn').addEventListener('click', () => $('photoFileInput').click());
-    $('photoFileInput').addEventListener('change', async (e) => {
+    $('photoFileInput').addEventListener('change', async e => {
       const files = Array.from(e.target.files || []).slice(0, 4);
       if (!files.length) return;
 
@@ -1093,6 +2165,9 @@
           const idx = targetIdx !== -1 ? targetIdx : 3;
           state.photos[idx] = c;
           if (state.retakeIndex !== null) state.retakeIndex = null;
+          if (state.conn && state.conn.open) {
+            await sendLargePhoto(idx, c);
+          }
         } finally {
           URL.revokeObjectURL(url);
         }
@@ -1106,8 +2181,16 @@
       }
     });
 
-    // เริ่มทำงาน
+    // อ่านรหัสห้องจากลิงก์เชิญ (?room=XXXXX)
+    const urlRoom = new URLSearchParams(location.search).get('room');
+    if (urlRoom) {
+      roomCodeInput.value = urlRoom.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+      roomSetupHint.textContent = `พบลิงก์ห้อง ${roomCodeInput.value} — กดปุ่ม “เข้าห้อง” ได้เลยครับ`;
+    }
+
     updateMirrorUI();
+    updateRoomUI();
+    updateVideoView();
     renderThumbs();
     autoLoadFrame();
   </script>
